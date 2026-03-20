@@ -6,7 +6,7 @@
 
 set -e
 
-REPO="https://raw.githubusercontent.com/csiete7/cyberline/main"
+REPO="https://raw.githubusercontent.com/cfvargas/cyberline/main"
 CLAUDE_DIR="$HOME/.claude"
 TARGET="$CLAUDE_DIR/cyberline.sh"
 UNINSTALL="$CLAUDE_DIR/cyberline-uninstall.sh"

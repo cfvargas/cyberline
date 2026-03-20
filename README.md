@@ -27,13 +27,13 @@ Cyberpunk status line for [Claude Code](https://docs.anthropic.com/en/docs/claud
 ## Quick install
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/csiete7/cyberline/main/install-remote.sh | sh
+curl -fsSL https://raw.githubusercontent.com/cfvargas/cyberline/main/install-remote.sh | sh
 ```
 
 ## Manual install
 
 ```bash
-git clone https://github.com/csiete7/cyberline.git
+git clone https://github.com/cfvargas/cyberline.git
 cd cyberline
 ./install.sh
 ```
