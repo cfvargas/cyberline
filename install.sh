@@ -37,8 +37,13 @@ if [ -f "$SETTINGS" ]; then
     echo "\033[38;5;46m  ✓\033[0m Updated statusLine in $SETTINGS"
   else
     # Add statusLine before the last closing brace
-    sed -i.bak "s|}$|,\"statusLine\":{\"type\":\"command\",\"command\":\"sh $TARGET\"}}|" "$SETTINGS"
-    rm -f "$SETTINGS.bak"
+    # Handle both empty {} and non-empty {…} objects
+    if grep -q '^{}$\|^{ *}$' "$SETTINGS"; then
+      printf '{\n  "statusLine": {"type": "command", "command": "sh %s"}\n}\n' "$TARGET" > "$SETTINGS"
+    else
+      sed -i.bak "s|}$|,\"statusLine\":{\"type\":\"command\",\"command\":\"sh $TARGET\"}}|" "$SETTINGS"
+      rm -f "$SETTINGS.bak"
+    fi
     echo "\033[38;5;46m  ✓\033[0m Added statusLine to $SETTINGS"
   fi
 else
