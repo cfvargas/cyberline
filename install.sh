@@ -31,8 +31,13 @@ echo "\033[38;5;46m  ✓\033[0m Installed $SCRIPT_NAME → $TARGET"
 if [ -f "$SETTINGS" ]; then
   # Check if statusLine already exists
   if grep -q '"statusLine"' "$SETTINGS"; then
-    # Replace existing statusLine command
-    sed -i.bak "s|\"command\":.*\"sh .*\"|\"command\": \"sh $TARGET\"|" "$SETTINGS"
+    # Replace existing statusLine command (matches any command value, not just "sh ...")
+    sed -i.bak 's|"command":[ ]*"[^"]*"|"command": "sh '"$TARGET"'"|' "$SETTINGS"
+    if diff -q "$SETTINGS" "$SETTINGS.bak" > /dev/null 2>&1; then
+      rm -f "$SETTINGS.bak"
+      echo "\033[38;5;196m  ✗\033[0m Failed to update statusLine in $SETTINGS (sed made no changes)"
+      exit 1
+    fi
     rm -f "$SETTINGS.bak"
     echo "\033[38;5;46m  ✓\033[0m Updated statusLine in $SETTINGS"
   else
